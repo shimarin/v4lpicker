@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=v4lpicker
+GenericName=Capture Card Viewer
+Comment=View and switch between USB HDMI capture cards (V4L2)
+Exec=v4lpicker
+Icon=video-display
+Terminal=false
+Categories=AudioVideo;Video;GTK;
+Keywords=capture;HDMI;V4L2;console;KVM;
+StartupNotify=true
