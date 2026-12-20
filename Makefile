@@ -23,6 +23,7 @@ BINDIR := $(PREFIX)/bin
 APPDIR := $(PREFIX)/share/applications
 
 APP := v4lpicker
+DESKTOP := org.v4lpicker.Viewer.desktop
 SRC := v4lpicker.py
 
 .PHONY: all install uninstall
@@ -33,9 +34,9 @@ install:
 	install -d $(DESTDIR)$(BINDIR)
 	install -m 755 $(SRC) $(DESTDIR)$(BINDIR)/$(APP)
 	install -d $(DESTDIR)$(APPDIR)
-	sed 's|^Exec=.*|Exec=$(BINDIR)/$(APP)|' $(APP).desktop \
-		> $(DESTDIR)$(APPDIR)/$(APP).desktop
-	chmod 644 $(DESTDIR)$(APPDIR)/$(APP).desktop
+	sed 's|^Exec=.*|Exec=$(BINDIR)/$(APP)|' $(DESKTOP) \
+		> $(DESTDIR)$(APPDIR)/$(DESKTOP)
+	chmod 644 $(DESTDIR)$(APPDIR)/$(DESKTOP)
 	@if [ -z "$(DESTDIR)" ] && command -v update-desktop-database >/dev/null 2>&1; then \
 		update-desktop-database $(APPDIR) >/dev/null 2>&1 || true; \
 	fi
@@ -44,7 +45,7 @@ install:
 
 uninstall:
 	rm -f $(DESTDIR)$(BINDIR)/$(APP)
-	rm -f $(DESTDIR)$(APPDIR)/$(APP).desktop
+	rm -f $(DESTDIR)$(APPDIR)/$(DESKTOP)
 	@if [ -z "$(DESTDIR)" ] && command -v update-desktop-database >/dev/null 2>&1; then \
 		update-desktop-database $(APPDIR) >/dev/null 2>&1 || true; \
 	fi
